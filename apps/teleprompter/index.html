@@ -733,16 +733,16 @@ function parseScript(src) {
   return { paras, cueLines, words, spoken, keys: nkeys, cues };
 }
 
-// Cues that say "Chapter N" become chapters; without any, every cue line is a section.
+// Cues that say "Chapter N" (or "Capítulo N") become chapters; without any, every cue line is a section.
 function pickChapters({ cueLines, words, keys: total }) {
-  const named = cueLines.filter(c => /\bchapter\b/i.test(c.text));
+  const named = cueLines.filter(c => /\b(chapter|cap[íi]tulo)\b/i.test(c.text));
   const list = [];
   for (const c of (named.length ? named : cueLines)) {
     if (c.at >= words) continue;
     if (list.length && list[list.length - 1].at === c.at) list[list.length - 1] = c; else list.push(c);
   }
   const chaps = list.map((c, i) => {
-    const m = c.text.match(/chapter\s*(\d+)\s*[·:.\-–—]?\s*(.*)$/i);
+    const m = c.text.match(/(?:chapter|cap[íi]tulo)\s*(\d+)\s*[·:.\-–—]?\s*(.*)$/i);
     return m ? { kind: 'chapter', num: 'Ch ' + m[1], title: m[2].trim() || c.text, at: c.at, k: c.k, line: c }
              : { kind: 'section', num: String(i + 1), title: c.text, at: c.at, k: c.k, line: c };
   });
@@ -2408,7 +2408,7 @@ function analyzeTake(t) {
   // The script is a guide, not the target: off-script speech (ad-libs, extra examples, opinions, jokes) stays
   // in the cut, right after the reading it followed, flagged for review. Only talk about the recording itself
   // ("wait, let me redo that", "sorry, again") and speech inside a dropped retake is left out.
-  const REDO = /\b(let me (re ?do|redo|start|try|say) (that|this|it|again)|one more time|start (that|this) again|scratch that|hold on|sorry|again|redo|take two|from the top)\b/i;
+  const REDO = /\b(let me (re ?do|redo|start|try|say) (that|this|it|again)|one more time|start (that|this) again|scratch that|hold on|sorry|again|redo|take two|from the top|deixa eu (repetir|refazer|come[çc]ar|tentar|falar) (isso|de novo)|mais uma vez|come[çc]a (isso|de novo)|come[çc]ando (de novo|do come[çc]o)|risca (isso|essa)|pera[íi]|espera|desculpa|de novo|repete|refaz|segunda take|do come[çc]o)\b/i;
   const inKept = u => kept.some(a => u.start >= a.start - 0.2 && u.end <= a.end + 0.2);
   const inDropped = u => attempts.some(a => !a.keep && (u.start + u.end) / 2 > a.start && (u.start + u.end) / 2 < a.end);
   for (const u of asides) {

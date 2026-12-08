@@ -23,9 +23,13 @@ BREATH = 20         # dB over room tone below which it is a breath or silence, n
 PAUSE = 0.18        # silence longer than this inside a reading is removed
 PAD = 0.014         # room left after the last sound (the export fades 12 ms)
 PAD_IN = 0.030      # room left before the first sound: onsets are detected a few ms late, plosives start soft
-FILLERS = {"um", "uh", "er", "erm", "ah", "hmm", "mm", "uhm", "umm", "uhh"}
+FILLERS = {"um", "uh", "er", "erm", "ah", "hmm", "mm", "uhm", "umm", "uhh",
+           "é", "eh", "né", "hã", "hum", "tipo", "tá", "ahn", "ã", "hmm", "ehh"}
 REDO = re.compile(r"\b(let me (re ?do|redo|start|try|say)|one more time|start (that|this) again|scratch that|"
-                  r"hold on|sorry|again|redo|take two|from the top|wait)\b", re.I)
+                  r"hold on|sorry|again|redo|take two|from the top|wait|"
+                  r"deixa eu (repetir|refazer|come[çc]ar|tentar|falar)|mais uma vez|come[çc]a (isso|de novo)|"
+                  r"come[çc]ando (de novo|do come[çc]o)|risca (isso|essa)|pera[íi]|espera|desculpa|"
+                  r"de novo|repete|refaz|segunda take|do come[çc]o)\b", re.I)
 
 args = sys.argv[1:]
 keep_file = None
