@@ -47,7 +47,7 @@ print("transcribing (the first run downloads the speech model, about 1.5 GB)..."
 segments = []   # [{text, no_speech, words: [(start, end, word, prob)]}]
 try:
     import mlx_whisper
-    r = mlx_whisper.transcribe(str(tmp), path_or_hf_repo="mlx-community/whisper-large-v3-turbo", language="en",
+    r = mlx_whisper.transcribe(str(tmp), path_or_hf_repo="mlx-community/whisper-large-v3-turbo", language="pt",
                                word_timestamps=True, condition_on_previous_text=False, temperature=0.0)
     for s in r["segments"]:
         segments.append({"text": s["text"], "no_speech": s.get("no_speech_prob", 0),
@@ -58,7 +58,7 @@ except ImportError:
         model = WhisperModel("large-v3-turbo", device="cuda", compute_type="float16")
     except Exception:
         model = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
-    segs, _ = model.transcribe(str(tmp), language="en", word_timestamps=True, condition_on_previous_text=False, temperature=0.0)
+    segs, _ = model.transcribe(str(tmp), language="pt", word_timestamps=True, condition_on_previous_text=False, temperature=0.0)
     for s in segs:
         segments.append({"text": s.text, "no_speech": s.no_speech_prob,
                          "words": [(w.start, w.end, w.word, w.probability) for w in (s.words or [])]})

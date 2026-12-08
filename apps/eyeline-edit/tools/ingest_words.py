@@ -24,9 +24,9 @@ take_path = proj / "takes" / take_dir
 key = P.take_key(take_dir)
 tmp = Path(tempfile.gettempdir()) / f"eyeline-{key}-{os.getpid()}-16k.wav"
 subprocess.run([P.ffmpeg(), "-v", "error", "-y", "-i", str(take_path / "audio.wav"), "-ac", "1", "-ar", "16000", str(tmp)], check=True)
-PROMPT = "Um, so, uh, basically you guys, I mean, like, um, okay. Uh, so the, the thing is, um, right."
+PROMPT = "É, então, né, tipo assim, entende, né, bom, tá, certo. Hum, tipo, eh."
 import asr as mlx_whisper
-r = mlx_whisper.transcribe(str(tmp), path_or_hf_repo="mlx-community/whisper-large-v3-turbo", language="en",
+r = mlx_whisper.transcribe(str(tmp), path_or_hf_repo="mlx-community/whisper-large-v3-turbo", language="pt",
                            word_timestamps=True, condition_on_previous_text=False, temperature=0.0,
                            initial_prompt=PROMPT)
 rows, segs = [], []

@@ -25,3 +25,6 @@ node_modules/
 # Synthetic geometric clips used by the public animation demos only.
 !templates/design/animated/assets/sample-source.mp4
 !templates/design/animated/assets/sample-result.mp4
+# Downloaded YouTube transcripts (reference material, not source)
+*transcript*.md
+*(English (auto-generated))*

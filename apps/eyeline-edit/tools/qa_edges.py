@@ -25,9 +25,9 @@ for c in plan:
     n = c["frames"] * 2002
     seg = x[pos:pos + n]; pos += n
     sf.write(tmp, np.concatenate([pad, seg, pad]), sr, subtype="PCM_16")
-    r = mlx_whisper.transcribe(str(tmp), path_or_hf_repo="mlx-community/whisper-large-v3-turbo", language="en",
+    r = mlx_whisper.transcribe(str(tmp), path_or_hf_repo="mlx-community/whisper-large-v3-turbo", language="pt",
                                condition_on_previous_text=False, temperature=0.0,
-                               initial_prompt="Um, so, uh, basically you guys, I mean, like, um, okay.")
+                               initial_prompt="É, então, né, tipo assim, entende, né, bom, tá, certo.")
     heard = norm(r["text"]); want = norm(c["text"])
     if not want:
         continue

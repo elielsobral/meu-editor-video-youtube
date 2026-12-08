@@ -335,17 +335,9 @@ input[type=text]:focus{outline:none;border-color:var(--cue)}
         <div id="voiceOpts" class="field">
           <label for="lang">Language you'll speak</label>
           <select id="lang">
+            <option value="pt-BR">Português (Brasil)</option>
             <option value="en-US">English (US)</option>
             <option value="en-GB">English (UK)</option>
-            <option value="en-AU">English (Australia)</option>
-            <option value="en-CA">English (Canada)</option>
-            <option value="en-IN">English (India)</option>
-            <option value="it-IT">Italiano</option>
-            <option value="es-ES">Español (España)</option>
-            <option value="es-MX">Español (México)</option>
-            <option value="fr-FR">Français</option>
-            <option value="de-DE">Deutsch</option>
-            <option value="pt-BR">Português (Brasil)</option>
           </select>
           <p id="srNote" class="note warn" hidden>This browser can't follow your voice. Open this file in Chrome, Edge or Safari, or use Fixed speed.</p>
         </div>
@@ -599,7 +591,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
 
-const DEFAULTS = { mode: 'voice', lang: 'en-US', autoWpm: 150, size: 58, width: 80, eyeline: 32, mirror: false, showHeard: true,
+const DEFAULTS = { mode: 'voice', lang: 'pt-BR', autoWpm: 150, size: 58, width: 80, eyeline: 32, mirror: false, showHeard: true,
                    record: true, micId: '', countdown: 3, targetWpm: 170, chirp: true };
 const settings = Object.assign({}, DEFAULTS, store.get('eyeline.settings', {}));
 // How a linked iPad shows the script. Set on the Mac, separate from the Mac's own display.

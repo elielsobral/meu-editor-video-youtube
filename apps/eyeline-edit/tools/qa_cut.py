@@ -83,9 +83,9 @@ print(f"QA audio {total / 60:.2f} min, {len(plan)} clips -> {qa_wav}", flush=Tru
 tmp = qa_wav.with_suffix(".16k.wav")
 subprocess.run([P.ffmpeg(), "-v", "error", "-y", "-i", str(qa_wav), "-ac", "1", "-ar", "16000", str(tmp)], check=True)
 import asr as mlx_whisper
-r = mlx_whisper.transcribe(str(tmp), path_or_hf_repo="mlx-community/whisper-large-v3-turbo", language="en",
+r = mlx_whisper.transcribe(str(tmp), path_or_hf_repo="mlx-community/whisper-large-v3-turbo", language="pt",
                            word_timestamps=True, condition_on_previous_text=False, temperature=0.0,
-                           initial_prompt="Um, so, uh, basically you guys, I mean, like, um, okay. Uh, so the, the thing is, um, right.")
+                           initial_prompt="É, então, né, tipo assim, entende, né, bom, tá, certo. Hum, tipo, eh.")
 heard = []
 for s in r["segments"]:
     for w in s.get("words", []):

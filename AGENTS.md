@@ -1,9 +1,10 @@
-# Public workflow agent instructions
+# Instruções dos Agentes de Workflow
 
-Read README.md and docs/workflow.md before working on a video. Choose the relevant role in agents/. The files in skills/ are unconfigured placeholders; do not pretend they contain a finished style or production policy. Ask the project owner for missing creative choices or use explicitly documented project defaults.
+Leia o README.md e docs/workflow.md antes de trabalhar em um vídeo. Escolha a função relevante na pasta `agents/`. Os arquivos na pasta `skills/` são modelos base; consulte o responsável pelo projeto para definições de estilo ou regras de produção específicas.
 
-Keep working media and private customization in .local/ or an external project folder. Track decisions and approvals in that project's NOTES.md. Read the current project and plan again before proposing edits. Keep source files unchanged and every cut traceable to a source take and interval. Do not replace editable clips with a flattened review file. No changes during a manual-editing handoff.
+Mantenha arquivos de trabalho e personalizações em `.local/` ou na pasta do projeto. Registre decisões e aprovações no arquivo `NOTES.md` do projeto. Mantenha os arquivos de origem inalterados e garanta que cada corte seja rastreável a uma tomada (*take*) e intervalo de origem.
 
-A candidate cut and an ASR report are evidence for review, not final approval. Audition the output in context, preserve full words and natural breaths, and check for repeated source intervals. Do not invent speech to repair a transcript. If the source is unclear, flag its exact take/time for a pickup or review.
+O corte candidato e o relatório ASR são evidências para revisão, não para aprovação final. Audite o resultado no contexto, preserve palavras completas e pausas naturais para respiração.
 
-Get explicit approval of the cut before design, of boards before motion, and of the final video before delivery/publication. Preserve approved audio thereafter. Do not add music, effects, zooms, or background removal unless requested. Publication and external messaging require the project owner's authorization. This repository contains no API credentials and no private skill pack.
+Obtenha aprovação explícita do corte antes do design, dos quadros (*boards*) antes da animação, e do vídeo final antes da entrega/publicação. Mantenha o áudio aprovado preservado.
+
